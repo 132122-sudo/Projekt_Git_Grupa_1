@@ -12,6 +12,12 @@ def main():
                         help="Path to the team's assigned local CSV, with the same schema.")
     parser.add_argument("--preview", type=int, default=10,
                         help="Rows to print; 0 prints all. Reading always covers the full CSV.")
+    parser.add_argument("--name", type=str, default="SPUTNIK",
+                        help="Name of the object you are analyzing. The default is set to SPUTNIK.")
+    parser.add_argument("--type", type=str, choices=['PAY', 'DEB', 'R/B', 'UNK'],
+                        help="The type of the object you want to analyze. The only allowed choices are: PAY, DEB, R/B or UNK.")
+    parser.add_argument("--from-year", type=int, choices=range(1000, 10000),
+                        help="The year you want to analyze. The year must range between 1000 and 9999.")
     args = parser.parse_args()
     if args.preview < 0:
         parser.error("--preview must be nonnegative.")
@@ -29,3 +35,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
